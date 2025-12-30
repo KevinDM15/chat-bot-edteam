@@ -16,7 +16,7 @@ import (
 
 const (
 	geminiEmbeddingModel  = "embedding-001"
-	geminiGenerativeModel = "gemini-pro"
+	geminiGenerativeModel = "gemini-3-flash"
 	topK                  = 3
 )
 
