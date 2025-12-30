@@ -32,6 +32,12 @@ func main() {
 
 	fmt.Println("🤖 ¡Bienvenido al Chatbot de EDteam!")
 	fmt.Println("-------------------------------------")
+	fmt.Println("Soy tu asistente virtual para ayudarte con los cursos de EDteam.")
+	fmt.Println("Puedes preguntarme sobre:")
+	fmt.Println("- Detalles de cursos (nombre, duración, precio, descripción)")
+	fmt.Println("- Recomendaciones de cursos")
+	fmt.Println("- Información sobre ventas o inscripción (ej. '¿Cómo comprar un curso?', 'Formas de pago')")
+	fmt.Println("Ejemplos: '¿Qué cursos de programación tienen?', '¿Cuánto cuesta el curso de Go?', '¿Cómo puedo comprar un curso?'")
 	fmt.Println("Escribe tu consulta o 'salir' para terminar.")
 
 	scanner := bufio.NewScanner(os.Stdin)
