@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "Go para principiantes",
+    "duracion": "10 horas",
+    "descripcion": "Aprende Go desde cero y crea aplicaciones de alto rendimiento.",
+    "precio": 49.99
+  },
+  {
+    "nombre": "Desarrollo de API con Fiber",
+    "duracion": "8 horas",
+    "descripcion": "Conviértete en un experto en la creación de APIs web rápidas con Fiber.",
+    "precio": 39.99
+  },
+  {
+    "nombre": "Introducción a Docker y Contenedores",
+    "duracion": "12 horas",
+    "descripcion": "Domina Docker para el despliegue de aplicaciones modernas.",
+    "precio": 59.99
+  },
+  {
+    "nombre": "Machine Learning con Python",
+    "duracion": "20 horas",
+    "descripcion": "Una introducción completa al mundo del Machine Learning usando Python.",
+    "precio": 79.99
+  },
+  {
+    "nombre": "Desarrollo Frontend con React",
+    "duracion": "15 horas",
+    "descripcion": "Crea interfaces de usuario interactivas y modernas con React.",
+    "precio": 69.99
+  },
+  {
+    "nombre": "Bases de Datos SQL desde Cero",
+    "duracion": "14 horas",
+    "descripcion": "Aprende a diseñar y consultar bases de datos relacionales con SQL.",
+    "precio": 54.99
+  },
+  {
+    "nombre": "Computación en la Nube con AWS",
+    "duracion": "18 horas",
+    "descripcion": "Descubre los servicios fundamentales de Amazon Web Services.",
+    "precio": 89.99
+  },
+  {
+    "nombre": "Ciberseguridad para Desarrolladores",
+    "duracion": "16 horas",
+    "descripcion": "Aprende a escribir código seguro y a proteger tus aplicaciones.",
+    "precio": 74.99
+  },
+  {
+    "nombre": "Diseño de Sistemas Distribuidos",
+    "duracion": "22 horas",
+    "descripcion": "Conceptos clave para diseñar sistemas escalables y resilientes.",
+    "precio": 99.99
+  },
+  {
+    "nombre": "Programación de Videojuegos con Unity",
+    "duracion": "25 horas",
+    "descripcion": "Crea tu primer videojuego 2D y 3D desde cero con Unity.",
+    "precio": 109.99
+  }
+]
