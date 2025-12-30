@@ -1,15 +1,16 @@
 package main
 
 import (
-	"context"
-	"fmt"
 	"log"
 	"os"
 
-	"chatbot-edteam/internal/rag"
+	"chatbot-edteam/internal/adapters/driven/generativeai"
+	"chatbot-edteam/internal/adapters/driven/storage"
+	httpadapter "chatbot-edteam/internal/adapters/driving/http" // Renombrar para evitar conflicto
+	"chatbot-edteam/internal/core/services"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/joho/godotenv" // Import godotenv
+	"github.com/joho/godotenv"
 )
 
 func main() {
@@ -25,52 +26,36 @@ func main() {
 		log.Fatal("La variable de entorno GEMINI_API_KEY no está configurada.")
 	}
 
-	// Inicializar el Servicio RAG
-	ragService, err := rag.NewRAGService(geminiAPIKey, "data/courses.json")
+	// 1. Inicializar Adapters Driven (secundarios)
+	courseRepo, err := jsonstorage.NewJSONCourseRepository("data/courses.json")
 	if err != nil {
-		log.Fatalf("Error al inicializar el servicio RAG: %v", err)
+		log.Fatalf("Error al inicializar el repositorio de cursos JSON: %v", err)
 	}
 
+	generativeAIAdapter, err := geminiadapter.NewGeminiAdapter(geminiAPIKey)
+	if err != nil {
+		log.Fatalf("Error al inicializar el adaptador de Gemini AI: %v", err)
+	}
+
+	// 2. Inicializar el Servicio Core (lógica de negocio)
+	chatService, err := services.NewChatService(courseRepo, generativeAIAdapter)
+	if err != nil {
+		log.Fatalf("Error al inicializar el servicio de chat: %v", err)
+	}
+
+	// 3. Inicializar Adapters Driving (primarios)
+	httpHandler := httpadapter.NewHTTPHandler(chatService)
+
+	// Configurar la aplicación Fiber
 	app := fiber.New()
 
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{
-			"message": "🤖 ¡Hola! Soy el chatbot de EDteam. ¿En qué puedo ayudarte hoy?",
+			"message": "🤖 ¡Hola! Soy el chatbot de EDteam. ¡La API está funcionando correctamente!",
 		})
 	})
 
-	// Definir la estructura de la solicitud para el endpoint de chat
-	type ChatRequest struct {
-		SessionID string `json:"sessionId"`
-		Query     string `json:"query"`
-	}
-
-	app.Post("/api/chat", func(c *fiber.Ctx) error {
-		var req ChatRequest
-		if err := c.BodyParser(&req); err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-				"error": "No se puede procesar la solicitud JSON",
-			})
-		}
-
-		if req.SessionID == "" || req.Query == "" {
-			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
-				"error": "sessionId y query son obligatorios",
-			})
-		}
-
-		ctx := context.Background()
-		response, err := ragService.Query(ctx, req.SessionID, req.Query)
-		if err != nil {
-			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
-				"error": fmt.Sprintf("Error al obtener la respuesta del RAG: %v", err),
-			})
-		}
-
-		return c.JSON(fiber.Map{
-			"response": response,
-		})
-	})
+	app.Post("/api/chat", httpHandler.HandleChat)
 
 	log.Fatal(app.Listen(":3000"))
 }
