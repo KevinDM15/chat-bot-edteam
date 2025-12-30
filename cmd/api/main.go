@@ -9,9 +9,16 @@ import (
 	"chatbot-edteam/internal/rag"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/joho/godotenv" // Import godotenv
 )
 
 func main() {
+	// Cargar variables de entorno desde el archivo .env
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("Advertencia: No se pudo cargar el archivo .env. Asegúrate de que las variables de entorno estén configuradas.")
+	}
+
 	// Cargar la clave de API de Gemini desde la variable de entorno
 	geminiAPIKey := os.Getenv("GEMINI_API_KEY")
 	if geminiAPIKey == "" {

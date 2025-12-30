@@ -15,8 +15,8 @@ import (
 )
 
 const (
-	geminiEmbeddingModel  = "embedding-001"
-	geminiGenerativeModel = "gemini-3-flash"
+	geminiEmbeddingModel  = "text-embedding-004"
+	geminiGenerativeModel = "gemini-2.5-flash"
 	topK                  = 3
 )
 
@@ -42,7 +42,7 @@ func NewRAGService(geminiAPIKey string, coursesJSONPath string) (*RAGService, er
 	genClient := client.GenerativeModel(geminiGenerativeModel)
 	genClient.SystemInstruction = &genai.Content{
 		Parts: []genai.Part{
-			genai.Text("Eres un chatbot experto de EDteam. Tu objetivo es ayudar a los usuarios a encontrar cursos, proporcionar detalles sobre ellos (duración, precio, descripción) y guiarlos en el proceso de inscripción. Sé siempre servicial, amigable e informativo."),
+			genai.Text("Eres un chatbot experto de EDteam. Tu objetivo es ayudar a los usuarios a encontrar cursos, proporcionar detalles sobre ellos (duración, precio, descripción), guiarles en el proceso de inscripción y **especialmente en cómo comprar un curso, incluyendo los pasos generales para realizar una compra en línea**."),
 		},
 	}
 
