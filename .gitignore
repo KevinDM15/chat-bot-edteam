@@ -1,0 +1,13 @@
+# Archivos de entorno
+.env
+
+# Binarios compilados
+/main
+/api
+/cli
+cmd/api/api
+cmd/cli/cli
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
